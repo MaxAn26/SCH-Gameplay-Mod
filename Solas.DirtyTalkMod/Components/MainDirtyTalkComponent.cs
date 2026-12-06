@@ -12,6 +12,8 @@ using Solas.DirtyTalkMod.Mods;
 using UnityEngine;
 
 namespace Solas.DirtyTalkMod.Components;
+
+[RegisterTypeInIl2Cpp]
 public class MainDirtyTalkComponent : MonoBehaviour, IInitializeComponent
 {
     private bool _cumThoughtRunning = false;

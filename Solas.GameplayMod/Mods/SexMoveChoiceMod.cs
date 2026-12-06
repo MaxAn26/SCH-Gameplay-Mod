@@ -39,7 +39,7 @@ internal class SexMoveChoiceMod
         {
             Enabled = config.Entry(nameof(SexMoveChoiceMod), nameof(Enabled), false,
                 "Activates the modification", new ModConfig.AcceptableValueList<bool>([true, false]));
-            ArousalExtention = config.Entry(nameof(SexMoveChoiceMod), nameof(ArousalExtention), true,
+            ArousalExtention = config.Entry(nameof(SexMoveChoiceMod), nameof(ArousalExtention), false,
                 "Gain arousal according with animation", new ModConfig.AcceptableValueList<bool>([true, false]));
             UsePlayerPreferredPositions = config.Entry(nameof(SexMoveChoiceMod), nameof(UsePlayerPreferredPositions), false,
                 "ONLY use preferred positions for player", new ModConfig.AcceptableValueList<bool>([true, false]));
@@ -143,7 +143,12 @@ internal class SexMoveChoiceMod
                 return;
             }
 
-            SexMoveExtended move = GetSexMove();
+            if (!SexSystem.Caster.TryGetComponentWithCast(out GameplayModComponent casterComponent) || !SexSystem.Target.TryGetComponentWithCast(out GameplayModComponent targetComponent))
+            {
+                return;
+            }
+
+            SexMoveExtended move = GetSexMove(casterComponent, targetComponent);
             InteractionCounts++;
 
             if (move is null)
@@ -153,6 +158,26 @@ internal class SexMoveChoiceMod
             }
 
             Core.LogInfo($"Set SexMove: ID: {move.ID}({move.Type}) Name: '{move.Name}'");
+            if (move.Type <= 5)
+            {
+                if (!SexSystem.CasterMale && SexSystem.CasterActive && !SexSystem.CasterFuta)
+                {
+                    Core.LogInfo("Reset Caster role for Foreplay");
+                    SexSystem.CasterActive = false;
+
+                    if (SexSystem.IsThreesome && SexSystem.Assist is not null)
+                    {
+                        SexSystem.AssistActive = SexSystem.CasterActive;
+                    }
+                }
+
+                if (!SexSystem.TargetMale && SexSystem.TargetActive && !SexSystem.TargetFuta)
+                {
+                    Core.LogInfo("Reset Target role for Foreplay");
+                    SexSystem.TargetActive = false;
+                }
+            }
+
             if (SexSystem.IsThreesome)
             {
                 SexSystem.SexType = move.Type;
@@ -205,7 +230,7 @@ internal class SexMoveChoiceMod
                 {
                     if (Character.statusDATA.IsBoundVibrator == 0 && Character.statusDATA.IsBoundPlug == 0 && Character.statusDATA.IsBoundNippleClamps == 0)
                     {
-                        ecstasy = 0;
+                        ecstasy /= 2;
                     }
                 }
                 else
@@ -288,45 +313,52 @@ internal class SexMoveChoiceMod
 
             if (!cumCondition.HasFlag(CharacterCumCondition.Always))
             {
-                switch (SexSystem.Stage)
+                if (cumCondition.HasFlag(CharacterCumCondition.SexToy))
                 {
-                    case 1:
-                        if (!cumCondition.HasFlag(CharacterCumCondition.Dominated) && !cumCondition.HasFlag(CharacterCumCondition.FullDominated))
-                        {
-                            damage = RandomUtils.Chance(30, 1, 0);
-                        }
+                    damage = 0;
+                }
+                else
+                {
+                    switch (SexSystem.Stage)
+                    {
+                        case 1:
+                            if (!cumCondition.HasFlag(CharacterCumCondition.Dominated) && !cumCondition.HasFlag(CharacterCumCondition.FullDominated))
+                            {
+                                damage = RandomUtils.Chance(30, 1, 0);
+                            }
 
-                        break;
-                    case 2:
-                        if (!cumCondition.HasFlag(CharacterCumCondition.Dominated) && !cumCondition.HasFlag(CharacterCumCondition.PreDominated))
-                        {
-                            damage = RandomUtils.Chance(30, 1, 0);
-                        }
+                            break;
+                        case 2:
+                            if (!cumCondition.HasFlag(CharacterCumCondition.Dominated) && !cumCondition.HasFlag(CharacterCumCondition.PreDominated))
+                            {
+                                damage = RandomUtils.Chance(30, 1, 0);
+                            }
 
-                        break;
-                    case 3:
-                        if (!cumCondition.HasFlag(CharacterCumCondition.Idle))
-                        {
-                            damage = RandomUtils.Chance(30, 1, 0);
-                        }
+                            break;
+                        case 3:
+                            if (!cumCondition.HasFlag(CharacterCumCondition.Idle))
+                            {
+                                damage = RandomUtils.Chance(30, 1, 0);
+                            }
 
-                        break;
-                    case 4:
-                        if (!cumCondition.HasFlag(CharacterCumCondition.Dominating) && !cumCondition.HasFlag(CharacterCumCondition.PreDominating))
-                        {
-                            damage = RandomUtils.Chance(30, 1, 0);
-                        }
+                            break;
+                        case 4:
+                            if (!cumCondition.HasFlag(CharacterCumCondition.Dominating) && !cumCondition.HasFlag(CharacterCumCondition.PreDominating))
+                            {
+                                damage = RandomUtils.Chance(30, 1, 0);
+                            }
 
-                        break;
-                    case 5:
-                        if (!cumCondition.HasFlag(CharacterCumCondition.Dominating) && !cumCondition.HasFlag(CharacterCumCondition.FullDominating))
-                        {
-                            damage = RandomUtils.Chance(30, 1, 0);
-                        }
+                            break;
+                        case 5:
+                            if (!cumCondition.HasFlag(CharacterCumCondition.Dominating) && !cumCondition.HasFlag(CharacterCumCondition.FullDominating))
+                            {
+                                damage = RandomUtils.Chance(30, 1, 0);
+                            }
 
-                        break;
-                    default:
-                        break;
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
         }
@@ -351,7 +383,7 @@ internal class SexMoveChoiceMod
             }
             else
             {
-                int chance = SexSystem.Enemy.GetComponentWithCast<EnemyCharacterComponent>()?.CorruptionChance ?? 0;
+                int chance = SexSystem.Enemy.GetComponentWithCast<GameplayModComponent>()?.CorruptionChance ?? 0;
                 return RandomUtils.Chance(chance);
             }
         }
@@ -362,12 +394,10 @@ internal class SexMoveChoiceMod
         }
     }
 
-    private static SexMoveExtended GetSexMove()
+    private static SexMoveExtended GetSexMove(GameplayModComponent casterComponent, GameplayModComponent targetComponent)
     {
-        EnemyCharacterComponent enemyCharacter = SexSystem.Enemy.GetComponentWithCast<EnemyCharacterComponent>();
+        GameplayModComponent enemyCharacter = SexSystem.Enemy.GetComponentWithCast<GameplayModComponent>();
         EnemySexModel enemySexTypes = enemyCharacter?.EnemySexTypes;
-        CharacterGender caster = SexSystem.CasterMale ? CharacterGender.Male : CharacterGender.Female;
-        CharacterGender target = SexSystem.TargetMale ? CharacterGender.Male : CharacterGender.Female;
         bool isCollared = IsCharacterCorrupted();
         SexPositionType positionType = enemyCharacter.EnemyTrait is not null && enemyCharacter.EnemyTrait.SexTypes.Count != 0
             ? SexPositionType.All
@@ -442,38 +472,24 @@ internal class SexMoveChoiceMod
                 }
             }
 
-            if (sexMove.Caster.Gender is not CharacterGender.Any && sexMove.Caster.Gender != caster)
+            if ((sexMove.Caster.Gender & casterComponent.Gender) == 0)
             {
                 continue;
             }
 
-            if (sexMove.Caster.Role is not CharacterRole.Any)
-            {
-                if (SexSystem.CasterActive && sexMove.Caster.Role is not CharacterRole.Active)
-                {
-                    continue;
-                }
-                else if (!SexSystem.CasterActive && sexMove.Caster.Role is not CharacterRole.Passive)
-                {
-                    continue;
-                }
-            }
-
-            if (sexMove.Target.Gender is not CharacterGender.Any && sexMove.Target.Gender != target)
+            if ((sexMove.Caster.Role & casterComponent.Role) == 0)
             {
                 continue;
             }
 
-            if (sexMove.Target.Role is not CharacterRole.Any)
+            if ((sexMove.Target.Gender & targetComponent.Gender) == 0)
             {
-                if (SexSystem.TargetActive && sexMove.Target.Role is not CharacterRole.Active)
-                {
-                    continue;
-                }
-                else if (!SexSystem.TargetActive && sexMove.Target.Role is not CharacterRole.Passive)
-                {
-                    continue;
-                }
+                continue;
+            }
+
+            if ((sexMove.Target.Role & targetComponent.Role) == 0)
+            {
+                continue;
             }
 
             sexMoves.Add(sexMove);
@@ -998,7 +1014,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Sensual | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 1,
                 ID = 25,
                 Name = "Random Oral (Perform)",
@@ -1018,7 +1034,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Service | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 1,
                 ID = 26,
                 Name = "Random Oral (Command)",
@@ -1498,7 +1514,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Sensual | SexTag.Service | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 2,
                 ID = 70,
                 Name = "Random handjob",
@@ -1978,7 +1994,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Rough | SexTag.Service
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 3,
                 ID = 120,
                 Name = "Random breastplay",
@@ -2558,7 +2574,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Universal | SexTag.Wresting
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 4,
                 ID = 167,
                 Name = "Random footjob",
@@ -3138,7 +3154,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Sensual | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 5,
                 ID = 225,
                 Name = "Random other (Perform)",
@@ -3158,7 +3174,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Service | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 5,
                 ID = 226,
                 Name = "Random other (Command)",
@@ -3698,7 +3714,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Sensual | SexTag.Service | SexTag.Universal
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 6,
                 ID = 276,
                 Name = "Random missionary",
@@ -3990,7 +4006,7 @@ internal class SexMoveChoiceMod
                 },
                 Target = new() {
                     Cum = CharacterCumCondition.Always,
-                    Gender = CharacterGender.Any,
+                    Gender = CharacterGender.Female | CharacterGender.Futa,
                     Role = CharacterRole.Any
                 },
                 IsCommand = true,
@@ -4298,7 +4314,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Rough
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 7,
                 ID = 324,
                 Name = "Random doggystyle",
@@ -5018,7 +5034,7 @@ internal class SexMoveChoiceMod
                 SexTags = SexTag.Dominant | SexTag.Wresting
             },
             new() {
-                IsDisabled = false,
+                IsDisabled = true,
                 Type = 8,
                 ID = 378,
                 Name = "Random cowgirl",

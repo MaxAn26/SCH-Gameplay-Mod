@@ -4,6 +4,7 @@ using BaseMod.Core.Utils;
 using Il2Cpp;
 using MelonLoader;
 using Solas.GameplayMod.Components;
+using Solas.GameplayMod.Enums;
 using static BaseMod.Core.ModConfig;
 
 namespace Solas.GameplayMod.Mods;
@@ -55,17 +56,17 @@ internal class RandomEnemyRoleMod
                 return;
             }
 
-            if (sexSystem.Enemy.TryGetComponentWithCast(out EnemyCharacterComponent enemyComponent) && enemyComponent.IsActive is not null)
+            if (sexSystem.Enemy.TryGetComponentWithCast(out GameplayModComponent enemyComponent) && enemyComponent.IsActive)
             {
                 if (SexSystem.PlayerAttacker)
                 {
-                    sexSystem.TargetActive = enemyComponent.IsActive.Value;
-                    sexSystem.TargetFuta = !enemyComponent.EnemyAI.EnSex.EnemyMale && enemyComponent.IsActive.Value;
+                    sexSystem.TargetActive = enemyComponent.IsActive;
+                    sexSystem.TargetFuta = enemyComponent.IsFuta;
                 }
                 else
                 {
-                    sexSystem.CasterActive = enemyComponent.IsActive.Value;
-                    sexSystem.CasterFuta = !enemyComponent.EnemyAI.EnSex.EnemyMale && enemyComponent.IsActive.Value;
+                    sexSystem.CasterActive = enemyComponent.IsActive;
+                    sexSystem.CasterFuta = enemyComponent.IsFuta;
                 }
 
                 if (sexSystem.IsThreesome)
@@ -83,26 +84,24 @@ internal class RandomEnemyRoleMod
         }
     }
 
-    internal static bool? GetRandomRole(bool isMale)
+    internal static CharacterRole GetRandomRole(bool isMale, CharacterRole defaultRole)
     {
-        bool? activeDefault = null;
-
-        if (isMale && Character.adultSettingsDATA.EnemyRoleM != 2)
+        if (defaultRole is CharacterRole.Any)
         {
-            activeDefault = Character.adultSettingsDATA.EnemyRoleM == 1;
-        }
-        else if (!isMale && Character.adultSettingsDATA.EnemyRole != 2)
-        {
-            activeDefault = Character.adultSettingsDATA.EnemyRole == 1;
-        }
-
-        if (activeDefault is null)
-        {
-            return null;
+            return defaultRole;
         }
 
         int chance = isMale ? MaleChance.Value : FemaleChance.Value;
+        if (RandomUtils.Chance(chance))
+        {
+            return defaultRole switch
+            {
+                CharacterRole.Active => CharacterRole.Passive,
+                CharacterRole.Passive => CharacterRole.Active,
+                _ => defaultRole,
+            };
+        }
 
-        return RandomUtils.Chance(chance, !activeDefault, activeDefault);
+        return defaultRole;
     }
 }

@@ -71,7 +71,7 @@ internal class EnemySexExtendMod
             int chance = 0;
             if (!SexSystem.PlayerAttacker)
             {
-                EnemyCharacterComponent enemyComponent = sexSystem.Enemy.GetComponentWithCast<EnemyCharacterComponent>();
+                GameplayModComponent enemyComponent = sexSystem.Enemy.GetComponentWithCast<GameplayModComponent>();
                 if (enemyComponent is not null && enemyComponent.EnemySexTypes is not null)
                 {
                     chance = enemyComponent.EnemySexTypes.ThreesomeChance;
@@ -136,7 +136,7 @@ internal class EnemySexExtendMod
             return;
         }
 
-        if (sexSystem.Enemy.TryGetComponentWithCast(out EnemyCharacterComponent enemyCharacter))
+        if (sexSystem.Enemy.TryGetComponentWithCast(out GameplayModComponent enemyCharacter))
         {
             if (IsFetishTriggered(sexSystem, enemyCharacter.EnemyFetish) || IsWeaknessesTriggered(sexSystem, enemyCharacter.AsCasterWeaknesses, enemyCharacter.AsTargetWeaknesses))
             {
@@ -287,7 +287,7 @@ internal class EnemySexExtendMod
                 return;
             }
 
-            if (healthSystem.gameObject.TryGetComponentWithCast(out EnemyCharacterComponent enemyCharacter))
+            if (healthSystem.gameObject.TryGetComponentWithCast(out GameplayModComponent enemyCharacter))
             {
                 if (IsFetishTriggered(enemyCharacter.SexSystem, enemyCharacter.EnemyFetish) || IsWeaknessesTriggered(enemyCharacter.SexSystem, enemyCharacter.AsCasterWeaknesses, enemyCharacter.AsTargetWeaknesses))
                 {

@@ -24,7 +24,7 @@ internal class EnemyAIPatch
     [HarmonyPostfix]
     [HarmonyWrapSafe]
     [HarmonyPatch(nameof(EnemyAI.Start))]
-    static void EnemyAIStartPostfix(EnemyAI __instance) => __instance.AddModComponent<EnemyCharacterComponent>();
+    static void EnemyAIStartPostfix(EnemyAI __instance) => __instance.AddModComponent<GameplayModComponent>();
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]

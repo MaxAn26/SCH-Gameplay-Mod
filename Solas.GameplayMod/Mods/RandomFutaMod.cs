@@ -4,6 +4,7 @@ using BaseMod.Core.Extensions;
 using BaseMod.Core.Utils;
 using Il2Cpp;
 using MelonLoader;
+using Solas.GameplayMod.Components;
 using UnityEngine;
 using static BaseMod.Core.ModConfig;
 
@@ -61,11 +62,27 @@ internal class RandomFutaMod
         }
     }
 
+    internal static bool BecomeFuta()
+    {
+        if (!Enabled.Value)
+        {
+            return false;
+        }
+
+        return RandomUtils.Chance(ChanceForFuta.Value);
+    }
+
     internal static IEnumerator UpdateDick(EnemySex enemySex)
     {
         yield return new WaitForSeconds(2f);
 
-        if (RandomUtils.Chance(ChanceForFuta.Value))
+        bool becomeFuta = BecomeFuta();
+        if (enemySex.gameObject.TryGetComponentWithCast(out GameplayModComponent modComponent))
+        {
+            becomeFuta = modComponent.IsFuta;
+        }
+
+        if (becomeFuta)
         {
             Core.LogInfo($"{enemySex.gameObject.GetComponentWithCast<EnemyAI>()?.enemyName} will use a dick");
 

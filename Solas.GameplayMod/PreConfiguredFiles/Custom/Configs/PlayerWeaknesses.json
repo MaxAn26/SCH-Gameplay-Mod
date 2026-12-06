@@ -1,14 +1,14 @@
 {
   "Female": {
-    "Positive": "NoWeaknesses",
+    "Positive": "Bondage, OralTaker, HandJobs, SexPenetrated, Threesome",
     "Negative": "NoWeaknesses"
   },
   "Futa": {
-    "Positive": "NoWeaknesses",
+    "Positive": "Bondage, OralTaker, HandJobs, SexPenetrate, SexPenetrated, Threesome",
     "Negative": "NoWeaknesses"
   },
   "Male": {
-    "Positive": "NoWeaknesses",
-    "Negative": "NoWeaknesses"
+    "Positive": "Bondage, OralTaker, HandJobs, SexPenetrate, Threesome",
+    "Negative": "OralSuck, SexPenetrated, Homosexual"
   }
 }

@@ -88,115 +88,95 @@ internal class PlayerWeaknessMod
             List<int> sexTypes = [];
 
             int sexType = SexMoveChoiceMod.LastSexMove.Type;
+            bool isPositive = false;
+            bool isNegative = false;
 
             switch (sexType)
             {
                 case 1:
                     if (CheckCombinations([SexSystem.SexIsLickingTarget, SexSystem.SexIsOralTarget], [SexSystem.SexIsLickingCaster, SexSystem.SexIsOralCaster]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralTaker, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.OralTaker, () => isPositive = true, () => isNegative = true);
                     }
                     else if (CheckCombinations([SexSystem.SexIsOralCaster], [SexSystem.SexIsOralTarget]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralSuck, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.OralSuck, () => isPositive = true, () => isNegative = true);
                     }
                     else if (CheckCombinations([SexSystem.SexIsLickingCaster], [SexSystem.SexIsLickingTarget]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralLick, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.OralLick, () => isPositive = true, () => isNegative = true);
                     }
 
                     break;
                 case 2:
-                    playerConfig.ActionByFlag(Weaknesses.HandJobs, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                    playerConfig.ActionByFlag(Weaknesses.HandJobs, () => isPositive = true, () => isNegative = true );
 
                     break;
                 case 3:
-                    playerConfig.ActionByFlag(Weaknesses.BreastPlay, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                    playerConfig.ActionByFlag(Weaknesses.BreastPlay, () => isPositive = true, () => isNegative = true );
 
                     break;
                 case 4:
-                    playerConfig.ActionByFlag(Weaknesses.FootPlay, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                    playerConfig.ActionByFlag(Weaknesses.FootPlay, () => isPositive = true, () => isNegative = true );
 
                     break;
                 case 6:
-                    if (CheckCombinations(
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale],
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale]))
+                    if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.MissionaryLesbian, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
-                    }
-                    else if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
-                    {
-                        playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrate, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrate, () => isPositive = true, () => isNegative = true );
                     }
                     else if (CheckCombinations([sexSystem.TargetActive, !sexSystem.CasterActive], [sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrated, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrated, () => isPositive = true, () => isNegative = true );
                     }
 
                     break;
                 case 7:
-                    if (CheckCombinations(
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale],
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale]))
+                    if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.DoggyLesbian, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
-                    }
-                    else if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
-                    {
-                        playerConfig.ActionByFlag(Weaknesses.DoggyPenetrate, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.DoggyPenetrate, () => isPositive = true, () => isNegative = true );
                     }
                     else if (CheckCombinations([sexSystem.TargetActive, !sexSystem.CasterActive], [sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.DoggyPenetrated, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.DoggyPenetrated, () => isPositive = true, () => isNegative = true );
                     }
 
                     break;
                 case 8:
-                    if (CheckCombinations(
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale],
-                           [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale]))
+                    if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.MountingLesbian, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
-                    }
-                    else if (CheckCombinations([sexSystem.CasterActive], [sexSystem.TargetActive, !sexSystem.CasterActive]))
-                    {
-                        playerConfig.ActionByFlag(Weaknesses.MountingPenetrate, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.MountingPenetrate, () => isPositive = true, () => isNegative = true );
                     }
                     else if (CheckCombinations([sexSystem.TargetActive, !sexSystem.CasterActive], [sexSystem.CasterActive]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.MountingPenetrated, () => SetWeakness(sexType), () => RemoveWeakness(sexType));
+                        playerConfig.ActionByFlag(Weaknesses.MountingPenetrated, () => isPositive = true, () => isNegative = true );
                     }
 
                     break;
                 case 9:
-                    playerConfig.ActionByFlag(Weaknesses.Threesome, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                    playerConfig.ActionByFlag(Weaknesses.Threesome, () => isPositive = true, () => isNegative = true);
 
                     if (CheckCombinations([], [SexSystem.SexIsLickingCaster, SexSystem.SexIsOralCaster, SexSystem.SexIsLickingAssist, SexSystem.SexIsOralAssist]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralTaker, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                        playerConfig.ActionByFlag(Weaknesses.OralTaker, () => isPositive = true, () => isNegative = true);
                     }
                     else if (CheckCombinations([], [SexSystem.SexIsOralTarget]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralSuck, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                        playerConfig.ActionByFlag(Weaknesses.OralSuck, () => isPositive = true, () => isNegative = true);
                     }
                     else if (CheckCombinations([], [SexSystem.SexIsLickingTarget]))
                     {
-                        playerConfig.ActionByFlag(Weaknesses.OralLick, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                        playerConfig.ActionByFlag(Weaknesses.OralLick, () => isPositive = true, () => isNegative = true);
                     }
                     else if (sexSystem.IsSex)
                     {
-                        if (CheckCombinations([], [!sexSystem.CasterActive, !sexSystem.TargetActive, !sexSystem.CasterMale, !sexSystem.TargetMale, !sexSystem.AssistActive, !sexSystem.AssistMale]))
+                        if (CheckCombinations([], [sexSystem.TargetActive, !sexSystem.CasterActive]))
                         {
-                            playerConfig.ActionByFlag(Weaknesses.MissionaryLesbian, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
-                        }
-                        else if (CheckCombinations([], [sexSystem.TargetActive, !sexSystem.CasterActive]))
-                        {
-                            playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrate, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                            playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrate, () => isPositive = true, () => isNegative = true);
                         }
                         else if (CheckCombinations([], [sexSystem.CasterActive]))
                         {
-                            playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrated, () => SetWeaknesses([sexType, 9]), () => RemoveWeaknesses([sexType, 9]));
+                            playerConfig.ActionByFlag(Weaknesses.MissionaryPenetrated, () => isPositive = true, () => isNegative = true);
                         }
                     }
 
@@ -207,10 +187,22 @@ internal class PlayerWeaknessMod
 
             if (Character.statusDATA.IsBound || Character.statusDATA.IsBoundHeavyRestraint > 0)
             {
-                if (playerConfig.ActionByFlag(Weaknesses.Bondage, () => SetWeaknesses([sexType, 9]), Character.statusDATA.WeaknessList.Clear))
-                {
-                    return;
-                }
+                playerConfig.ActionByFlag(Weaknesses.Bondage, () => isPositive = true, () => isNegative = true);
+            }
+
+            if (sexSystem.CasterMale == sexSystem.TargetMale)
+            {
+                playerConfig.ActionByFlag(Weaknesses.Homosexual, () => isPositive = true, () => isNegative = true);
+            }
+
+            if (isPositive)
+            {
+                SetWeaknesses([sexType, 9]);
+            }
+
+            if (isNegative)
+            {
+                Character.statusDATA.WeaknessList.Clear();
             }
         }
         catch (Exception ex)
@@ -229,16 +221,7 @@ internal class PlayerWeaknessMod
             }
         }
 
-        static void RemoveWeakness(int sexType)
-        {
-            if (Character.statusDATA.WeaknessList.Contains(sexType))
-            {
-                Character.statusDATA.WeaknessList.Remove(sexType);
-            }
-        }
-
-        static void SetWeaknesses(List<int> sexTypes) => sexTypes.ForEach(t => SetWeakness(t));
-        static void RemoveWeaknesses(List<int> sexTypes) => sexTypes.ForEach(t => RemoveWeakness(t));
+        static void SetWeaknesses(List<int> sexTypes) => sexTypes.ForEach(SetWeakness);
     }
     internal static bool BlockEscape(SexSystem sexSystem) => SceneManager.GetActiveScene().buildIndex > 4 && DenyEscape.Value && sexSystem.playerweak;
 }

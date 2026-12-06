@@ -30,7 +30,7 @@ internal class PlayerCombatPatch
     [HarmonyPostfix]
     [HarmonyWrapSafe]
     [HarmonyPatch(nameof(PlayerCombat.Start))]
-    static void PlayerCombatStartPostfix(PlayerCombat __instance) => __instance.AddModComponent<PlayerCharacterComponent>();
+    static void PlayerCombatStartPostfix(PlayerCombat __instance) => __instance.AddModComponent<GameplayModComponent>();
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]

@@ -172,7 +172,7 @@ internal class EnemyTraitsMod
                 return;
             }
 
-            if (!healthSystem.gameObject.TryGetComponentWithCast(out EnemyCharacterComponent enemyCharacter))
+            if (!healthSystem.gameObject.TryGetComponentWithCast(out GameplayModComponent enemyCharacter))
             {
                 return;
             }
@@ -198,7 +198,7 @@ internal class EnemyTraitsMod
                 return;
             }
 
-            if (!healthSystem.gameObject.TryGetComponentWithCast(out EnemyCharacterComponent enemyCharacter))
+            if (!healthSystem.gameObject.TryGetComponentWithCast(out GameplayModComponent enemyCharacter))
             {
                 return;
             }

@@ -83,7 +83,7 @@ internal class OrgasmControlMod
                 return;
             }
 
-            EnemyCharacterComponent enemyComponent = sexSystem.Enemy.GetComponentWithCast<EnemyCharacterComponent>();
+            GameplayModComponent enemyComponent = sexSystem.Enemy.GetComponentWithCast<GameplayModComponent>();
             string enemyName = enemyComponent?.EnemyAI.enemyName ?? "Enemy";
             TraitInvulnerable enemyPleasure = enemyComponent?.EnemyTrait?.Invulnerable ?? TraitInvulnerable.None;
             if (SelfControl.Value && enemyPleasure is not TraitInvulnerable.Pleasure && RandomUtils.Chance(SelfControlChance.Value))

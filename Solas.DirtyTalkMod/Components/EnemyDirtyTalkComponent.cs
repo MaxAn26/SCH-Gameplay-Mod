@@ -3,12 +3,15 @@ using BaseMod.Core.Interfaces;
 using Il2Cpp;
 using Il2CppInterop.Runtime.Attributes;
 using Il2CppInterop.Runtime.Injection;
+using MelonLoader;
 using Solas.DirtyTalkMod.Models;
 using Solas.DirtyTalkMod.Mods;
 
 using UnityEngine;
 
 namespace Solas.DirtyTalkMod.Components;
+
+[RegisterTypeInIl2Cpp]
 public class EnemyDirtyTalkComponent : MonoBehaviour, IInitializeComponent
 {
     private EnemyAI _enemyAI;
