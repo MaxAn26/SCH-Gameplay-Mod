@@ -1,7 +1,7 @@
 # SCH Gameplay Mod
 
 **Game**: Solas City Heroes  
-**Version**: 2.0+ (Require DLC Rise of the succubus)  
+**Version**: 3.0+ (Require Streets of Mayehm DLC )  
 **Mod Type**: MelonLoader mod (DLL injection)
 **Content**: NSFW (text-based only, no media)
 
@@ -15,7 +15,7 @@ The mod does **not** introduce new visual assets or media. Instead, it extends e
 
 ## Installation    
 
-1.	Install MelonLoader 0.7.2+ according with Getting Started instruction: https://melonwiki.xyz/#/README
+1.	Install MelonLoader 0.7.3+ according with Getting Started instruction: https://melonwiki.xyz/#/README
 2.  Copy all mod folder to root <Game folder> folder and start game
 3.	Launch the game. Configuration file will be generated automatically on the first run in <Game folder>\UserData\
 4.	Open the configuration file and enable the modifications you are interested in
