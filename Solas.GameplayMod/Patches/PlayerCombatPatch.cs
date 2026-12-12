@@ -1,60 +1,72 @@
-﻿using System;
-
+using BaseMod.Core.Extensions;
 using HarmonyLib;
-
+using Il2Cpp;
 using Solas.GameplayMod.Components;
 using Solas.GameplayMod.Mods;
 
 namespace Solas.GameplayMod.Patches;
-internal class PlayerCombatPatch {
-    internal static bool Prepare() {
-        try {
-            if(!CriticalHitMod.IsModActive && !SexDamageMod.IsModActive && !SexInitiatorStateMod.IsModActive)
+
+[HarmonyPatch(typeof(PlayerCombat))]
+internal class PlayerCombatPatch
+{
+    internal static bool Prepare()
+    {
+        try
+        {
+            if (!CriticalHitMod.IsModActive && !SexDamageMod.IsModActive && !SexInitiatorStateMod.IsModActive)
+            {
                 return false;
+            }
 
             return true;
-        } catch(Exception) {
-            Plugin.Log.LogWarning( $"{nameof( PlayerCombatPatch )} not applied due exeption" );
+        }
+        catch (Exception)
+        {
+            Core.LogWarning($"{nameof(PlayerCombatPatch)} not applied due exeption");
             return false;
         }
     }
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(PlayerCombat), nameof(PlayerCombat.Start))]
-    static void PlayerCombatStartPostfix(PlayerCombat __instance) {
-        PlayerCharacterComponent.RegisterClass(__instance);
-        HealthComponent.RegisterClass(__instance);
-    }
+    [HarmonyPatch(nameof(PlayerCombat.Start))]
+    static void PlayerCombatStartPostfix(PlayerCombat __instance) => __instance.AddModComponent<GameplayModComponent>();
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch( typeof( PlayerCombat ), nameof( PlayerCombat.Death ) )]
-    static void PlayerCombatDeathPostfix() {
+    [HarmonyPatch(nameof(PlayerCombat.Death))]
+    static void PlayerCombatDeathPostfix()
+    {
         SexDamageMod.ResetMod();
         SexInitiatorStateMod.ResetMod();
     }
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(PlayerCombat), nameof(PlayerCombat.Hit))]
-    static bool PlayerCombatHitPrefix(PlayerCombat __instance, bool __runOriginal) {
+    [HarmonyPatch(nameof(PlayerCombat.Hit))]
+    static bool PlayerCombatHitPrefix(PlayerCombat __instance, bool __runOriginal)
+    {
         CriticalHitMod.PlayerCriticalHit(__instance);
 
         if (!__runOriginal)
+        {
             return false;
+        }
 
         return true;
     }
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(PlayerCombat), nameof(PlayerCombat.GUNHit))]
-    static bool PlayerCombatGUNHitPrefix(PlayerCombat __instance, bool __runOriginal) {
+    [HarmonyPatch(nameof(PlayerCombat.GUNHit))]
+    static bool PlayerCombatGUNHitPrefix(PlayerCombat __instance, bool __runOriginal)
+    {
         CriticalHitMod.PlayerCriticalHit(__instance);
 
         if (!__runOriginal)
+        {
             return false;
+        }
 
         return true;
     }

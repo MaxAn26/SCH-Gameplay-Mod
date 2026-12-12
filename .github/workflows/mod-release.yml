@@ -1,0 +1,46 @@
+name: Build and Release Mods
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [ "main" ]
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: windows-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Generate Version & Timestamp
+        id: ver
+        shell: bash
+        run: |
+          echo "utc_iso=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_OUTPUT
+          echo "version=$(date -u +'%-y.%-m.%-d.%H%M')" >> $GITHUB_OUTPUT     
+      
+      - name: Publish Solution
+        run: |
+          dotnet publish -c Release -p:CurrentUtc="${{ steps.ver.outputs.utc_iso }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Release v${{ steps.ver.outputs.version }}
+          body: |
+            ## ${{ github.event.pull_request.title }}
+            
+            ${{ github.event.pull_request.body }}
+          # Подхватываем ВСЕ zip-архивы, которые создал ваш таргет в папке @Release
+          files: '@Release/*.zip'

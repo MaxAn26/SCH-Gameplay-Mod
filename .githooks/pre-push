@@ -1,0 +1,9 @@
+#!/bin/sh
+if [ -d "Libs" ]; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "./.githooks/strip-game-libs.ps1" "./Libs" "./GameLibs"
+    if [ $? -ne 0 ]; then
+        echo "Ошибка при обработке DLL через assembly-publicizer. Коммит отменён."
+        exit 1
+    fi
+    git add GameLibs/
+fi

@@ -1,0 +1,72 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <DebugType>embedded</DebugType>
+
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <CurrentUtc Condition="'$(CurrentUtc)' == ''">$([System.DateTime]::UtcNow.ToString('O'))</CurrentUtc>
+    <CalVerDate>$([System.DateTime]::Parse('$(CurrentUtc)').ToString('yy.M.d'))</CalVerDate>
+    <CalVerTime>$([System.DateTime]::Parse('$(CurrentUtc)').ToString('HHmm'))</CalVerTime>
+
+    <AssemblyVersion>$(CalVerDate).$(CalVerTime)</AssemblyVersion>
+    <Version>$(CalVerDate)</Version>
+    <Deterministic>false</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameLibsDir>$(MSBuildThisFileDirectory)GameLibs</GameLibsDir>
+    <GameLibsDir Condition="'$(Configuration)' == 'Debug' AND Exists('$(MSBuildThisFileDirectory)Libs')">$(MSBuildThisFileDirectory)Libs</GameLibsDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPluginLib Condition="'$(IsPluginLib)' == ''">false</IsPluginLib>
+
+    <GameDeveloper>Skyflare Studios</GameDeveloper>
+    <GameName>Solas City Heroes</GameName>
+
+    <ModDeveloper>BoL4oNoK</ModDeveloper>
+    <ModDescription />
+    <ModName />
+    <ModUrl>https://github.com/MaxAn26/SCH-Gameplay-Mod</ModUrl>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <PackageReference>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LavaGang.MelonLoader" ExcludeAssets="build;buildMultitargeting;buildTransitive;contentFiles;analyzers" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(GameLibsDir)\Il2Cppmscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameLibsDir)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  
+  <PropertyGroup>
+    <LocalDataFile>$(MSBuildThisFileDirectory)LocalData.props</LocalDataFile>
+  </PropertyGroup>
+  <Import Project="$(LocalDataFile)" Condition="Exists('$(LocalDataFile)')" />
+</Project>
