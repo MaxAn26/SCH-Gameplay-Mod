@@ -6,6 +6,8 @@
     [string]$Target
 )
 
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
 # Проверяем, существует ли исходная папка
 if (-not (Test-Path -Path $Source -PathType Container)) {
     Write-Error "Исходная папка не найдена: $Source"

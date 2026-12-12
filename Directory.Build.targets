@@ -12,6 +12,13 @@
   <Import Condition="'$(IsPluginLib)' == 'true'" 
           Project="ModInfo.targets" />
 
+  <Target Name="SetupGitHooks" BeforeTargets="BeforeBuild">
+    <Exec Command="git config core.hooksPath .githooks"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          Condition="Exists('$(MSBuildThisFileDirectory).git')"
+          IgnoreExitCode="true" />
+  </Target>
+  
   <Target Name="CopyModsAfterBuild" AfterTargets="PostBuildEvent" Condition="'$(IsPluginLib)' == 'true'" >
     <Message Importance="high" 
              Text="=====> Execute PostBuild Target: CopyModsAfterBuild for $(AssemblyName) =====" />
