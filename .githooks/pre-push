@@ -6,4 +6,16 @@ if [ -d "Libs" ]; then
         exit 1
     fi
     git add GameLibs/
+	
+	if ! git diff --cached --quiet -- GameLibs/; then
+        echo "New or updated DLLs detected in GameLibs. Creating commit..."
+        git commit -m "chore: update stripped game libs"
+        
+        echo "================================================================="
+        echo "DLL commit created! Please run 'git push' again to send it."
+        echo "================================================================="
+        exit 1
+    fi
 fi
+
+exit 0
