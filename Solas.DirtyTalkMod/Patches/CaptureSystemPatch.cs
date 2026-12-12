@@ -72,7 +72,7 @@ internal class CaptureSystemPatch
     static IEnumerator CaptureDirtyTalkEnumerator(CaptureSystem captureSystem)
     {
         yield return new WaitForSeconds(4f);
-        if (SexSystem.Sexstatus is not SEXSTATUS.Fucking or SEXSTATUS.Grappled)
+        if (SexSystem.Sexstatus is not (SEXSTATUS.Fucking or SEXSTATUS.Grappled))
         {
             if (CharacterData.Instance.statusDATA.TimesCaptured == 0)
             {
