@@ -2,3 +2,6 @@
 * text=auto
 .githooks/* text eol=lf
 *.sh text eol=lf
+
+# Skip RTF files
+*.rtf linguist-vendored
