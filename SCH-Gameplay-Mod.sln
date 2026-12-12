@@ -35,6 +35,7 @@ Global
 		{8A112996-29C5-403F-BA2B-36E111D41B7E}.Debug|x64.ActiveCfg = Debug|x64
 		{8A112996-29C5-403F-BA2B-36E111D41B7E}.Debug|x64.Build.0 = Debug|x64
 		{8A112996-29C5-403F-BA2B-36E111D41B7E}.Release|x64.ActiveCfg = Release|x64
+		{8A112996-29C5-403F-BA2B-36E111D41B7E}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
