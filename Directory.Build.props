@@ -15,11 +15,12 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <MainVersion>1.1</MainVersion>
-    <BuildVersion>$([System.DateTime]::UtcNow.ToString(yy))$([System.DateTime]::UtcNow.DayOfYear.ToString(000))</BuildVersion>
-    <VersionTime>$([System.DateTime]::UtcNow.ToString(HHmm))</VersionTime>
-    <AssemblyVersion>$(MainVersion).$(BuildVersion).$(VersionTime)</AssemblyVersion>
-    <Version>$(MainVersion).$(BuildVersion)</Version>
+    <CurrentUtc Condition="'$(CurrentUtc)' == ''">$([System.DateTime]::UtcNow.ToString('O'))</CurrentUtc>
+    <CalVerDate>$([System.DateTime]::Parse('$(CurrentUtc)').ToString('yy.M.d'))</CalVerDate>
+    <CalVerTime>$([System.DateTime]::Parse('$(CurrentUtc)').ToString('HHmm'))</CalVerTime>
+
+    <AssemblyVersion>$(CalVerDate).$(CalVerTime)</AssemblyVersion>
+    <Version>$(CalVerDate)</Version>
     <Deterministic>false</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
