@@ -26,6 +26,11 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <GameLibsDir>$(MSBuildThisFileDirectory)GameLibs</GameLibsDir>
+    <GameLibsDir Condition="'$(Configuration)' == 'Debug' AND Exists('$(MSBuildThisFileDirectory)Libs')">$(MSBuildThisFileDirectory)Libs</GameLibsDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <IsPluginLib Condition="'$(IsPluginLib)' == ''">false</IsPluginLib>
 
     <GameDeveloper>Skyflare Studios</GameDeveloper>
@@ -52,10 +57,10 @@
 
   <ItemGroup>
     <Reference Include="Il2Cppmscorlib">
-      <HintPath>..\Libs\Il2Cppmscorlib.dll</HintPath>
+      <HintPath>$(GameLibsDir)\Il2Cppmscorlib.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\Libs\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(GameLibsDir)\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
   </ItemGroup>
   
